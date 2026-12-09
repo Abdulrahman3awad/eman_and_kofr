@@ -16,6 +16,20 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap"
     />
     <style>
+      .tabs::-webkit-scrollbar {
+        height: 8px;
+      } /* Chrome, Edge, Safari */
+      .tabs::-webkit-scrollbar-track {
+        background: var(--line);
+        border-radius: 8px;
+      }
+      .tabs::-webkit-scrollbar-thumb {
+        background: var(--teal);
+        border-radius: 8px;
+      }
+      .tabs::-webkit-scrollbar-thumb:hover {
+        background: var(--acc);
+      }
       :root {
         --bg: #efe8dd;
         --card: #fff9f0;
@@ -59,7 +73,7 @@
         font-size: 17px;
       }
       .wrap {
-        max-width: 760px;
+        max-width: 1200px;
         margin: 0 auto;
         padding: 0 18px 80px;
       }
@@ -120,6 +134,11 @@
         padding: 12px 0;
         background: var(--bg);
         scrollbar-width: none;
+
+        scroll-behavior: smooth;
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: var(--teal) transparent; /* Firefox */
+        padding-bottom: 10px;
       }
       .tabs::-webkit-scrollbar {
         display: none;
@@ -265,6 +284,20 @@
           transform: none;
         }
       }
+      @media (max-width: 600px) {
+        body {
+          font-size: 13px;
+        } /* نص الإجابات */
+        .q {
+          font-size: 13px;
+        } /* نص السؤال */
+        h2 {
+          font-size: 18px;
+        }
+        .tab {
+          font-size: 12px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -272,8 +305,8 @@
       <header>
         <h1><span>مسائل الإيمان</span> <span>والكفر</span></h1>
         <p>
-          ملخص حلقة المهندس احمد الشحات  مع الشيخ عادل نصر: 22 سؤالاً في 7 محاور. افتح السؤال لتقرأ
-          الجواب.
+          ملخص حلقة المهندس احمد الشحات مع الشيخ عادل نصر: 22 سؤالاً في 7 محاور.
+          افتح السؤال لتقرأ الجواب.
         </p>
         <div class="bar"><i id="pb"></i></div>
         <div class="cnt" id="ct"></div>
